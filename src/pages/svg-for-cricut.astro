@@ -1,0 +1,71 @@
+---
+import Landing from '../layouts/Landing.astro';
+
+/** Color name, file and description. */
+const pieces = [
+	['Yellow', 'yellow', 'Yellow sun with a cactus-shaped gap'],
+	['Pink', 'pink', 'Pink pot and flower'],
+	['Purple', 'purple', 'Purple stripe and dot'],
+	['Green', 'green', 'Green cactus with slots for its stripes'],
+	['Dark green', 'dark-green', 'Five dark green stripes'],
+];
+---
+
+<Landing
+	title="PNG to SVG for Cricut: Free Cut File Maker"
+	description="Turn a PNG or JPG into an SVG cut file for Cricut: few colors, no overlaps, background removed. Free, no Cricut Access or sign-up, files stay on your device."
+	h1="PNG to SVG for Cricut"
+	intro="Make a cut file from your own picture. This page starts with up to 6 colors, no background and pieces that fit side by side, ready for vinyl."
+	tool={{ preset: { colors: 6, background: 'around', cutout: true }, sample: '/examples/cactus.png', art: '/examples/cactus.svg' }}
+	questions={[
+		['Why does Design Space refuse my SVG?', 'It takes up to 5,000 paths per SVG. The number is shown under the preview here, with a warning when it is too high. Lower the detail or the number of colors. A detailed photo is the usual cause.'],
+		['Do I need Cricut Access?', 'Not for this. Design Space has its own tool that splits a PNG into color layers, up to 9, and that one needs a Cricut Access subscription. An SVG arrives with its colors already separate.'],
+		['Can I upload the SVG on my phone?', 'Yes, Design Space takes SVG on iPhone, iPad and Android as well as on a computer. DXF works on a computer only.'],
+		['The design is the wrong size on the Canvas. What now?', 'Select it and type the width you want in Design Space. An SVG has no pixels, so it stays sharp at any size.'],
+		['How do I make the pen draw a line and not a double outline?', 'Trace the picture as a centerline. The Centerline trace page starts in that mode and explains how to switch the layer to Pen.'],
+		['May I sell what I cut?', 'The converter puts no limits on your files. If somebody else drew the picture, you need their permission.'],
+	]}
+>
+	<section class="wrap">
+		<h2>One picture, one piece of vinyl per color</h2>
+		<p class="lead">These are the pieces of the cactus sample, pulled apart. Each one has a gap where another color goes, so the vinyl lies in a single flat layer.</p>
+		<ul class="pieces">
+			{pieces.map(([color, file, piece]) => (
+				<li><figure>
+					<img src={`/examples/cactus-${file}.svg`} alt={piece} width="300" height="340" loading="lazy" decoding="async" />
+					<figcaption>{color}</figcaption>
+				</figure></li>
+			))}
+		</ul>
+	</section>
+
+	<section class="tint">
+		<div class="wrap">
+			<h2>From picture to mat</h2>
+			<ol class="steps">
+				<li>Add your picture above. Set the colors to the number of vinyl colors you have.</li>
+				<li>If the background is still there, choose “Remove its color everywhere”. That also clears the holes in letters.</li>
+				<li>Select a color swatch to match it to your vinyl, then download the SVG.</li>
+				<li>In Design Space, select Upload, then Upload Image, and pick the file. Name it, upload it and add it to the Canvas.</li>
+				<li>Type the final width. Then use Ungroup to move or hide single pieces, or Attach to keep them in place on the mat.</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<h2>Side by side or stacked</h2>
+		<div class="notes">
+			<div><h3>Side by side</h3><p>“Cut out hidden parts” is on when you open this page. Pieces meet at their edges, which keeps a shirt or a mug thin and flexible. You need to place them carefully, because any slip shows as a gap.</p></div>
+			<div><h3>Stacked</h3><p>Turn it off, and lower colors continue under the upper ones. Small slips stay hidden, so this is the easier way to line up layers. The result is thicker, and some heat transfer vinyl, such as glitter, should not go underneath.</p></div>
+			<div><h3>Easy to weed</h3><p>Small specks are hard to pick out of vinyl. Move Detail to “Simple” or “Simplest” until they disappear from the preview.</p></div>
+			<div><h3>A one-color decal</h3><p>Choose “One color” for a car window or a stencil. Everything darker than the level you set becomes one solid shape.</p></div>
+		</div>
+	</section>
+
+	<section class="tint">
+		<div class="wrap">
+			<h2>Using a Silhouette instead</h2>
+			<p class="lead">Silhouette Studio opens SVG in the paid Designer Edition and higher. In the free Basic Edition, download the DXF here and set its size again after opening. <a href="/png-to-dxf/">More about DXF</a>.</p>
+		</div>
+	</section>
+</Landing>

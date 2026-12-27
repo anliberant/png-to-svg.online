@@ -1,0 +1,55 @@
+---
+import Landing from '../layouts/Landing.astro';
+---
+
+<Landing
+	title="WebP to SVG Converter: Free, No Upload"
+	description="Convert WebP to SVG in your browser and keep the transparent background. For logos and icons saved from websites. Free, no sign-up, up to 10 files at once."
+	h1="WebP to SVG converter"
+	intro="Saved a logo from a website and got a WebP? Turn it into an SVG that you can enlarge, recolor and open in your design or cutting program."
+	tool={{ sample: '/examples/rocket.webp', art: '/examples/rocket.svg' }}
+	questions={[
+		['Does the transparent background stay?', 'Yes. Transparent areas stay empty in the SVG. Half-transparent ones, such as soft shadows, become either solid or empty.'],
+		['Does it work with animated WebP?', 'Only the first picture of the animation is converted.'],
+		['Why did the site give me a WebP and not a PNG?', 'WebP files are smaller, so many websites send them to every browser that can show them, even when the owner uploaded a PNG.'],
+		['Should I convert WebP to PNG first?', 'There is no need. That would not bring back any detail, and the converter reads WebP directly.'],
+		['The SVG looks rough. How can I improve it?', 'Icons on websites are often tiny. Look for a larger copy, or lower the detail so that the curves get simpler and smoother.'],
+		['May I use a logo from a website?', 'Converting it does not change who owns it. Ask the owner unless it is your own logo or its license allows your use.'],
+	]}
+>
+	<section class="wrap split">
+		<div>
+			<h2>Small on the website, sharp at any size</h2>
+			<p class="lead">The sample is a WebP 320 pixels wide, about the size of a logo in a page header. Enlarged, it shows steps and pale specks. The SVG has smooth edges in the same spot, and its background is still transparent.</p>
+			<p class="lead">Small pictures are enlarged before tracing, so the curves do not follow the steps of the pixels.</p>
+		</div>
+		<div class="compare">
+			<figure><img class="pixels on-mat" src="/examples/rocket-zoom.png" alt="Close-up of a WebP logo with visible pixels around a round window" width="450" height="450" loading="lazy" decoding="async" /><figcaption>WebP, enlarged</figcaption></figure>
+			<figure><img class="on-mat" src="/examples/rocket-zoom.svg" alt="The same close-up in the SVG, with a smooth round window" width="450" height="450" loading="lazy" decoding="async" /><figcaption>SVG, the same spot</figcaption></figure>
+		</div>
+	</section>
+
+	<section class="tint">
+		<div class="wrap">
+			<h2>Check for a real SVG first</h2>
+			<p class="lead">If it is your own site or client, the original may be better than any tracing.</p>
+			<ol class="steps">
+				<li>Open the website, press Ctrl + U (Option + Command + U in Chrome on a Mac) and search the code for “.svg” or “&lt;svg”.</li>
+				<li>Look for a page called Brand, Press or Media kit. Companies often offer their logo there as SVG.</li>
+				<li>Ask the designer for the source file.</li>
+				<li>None of that worked? Add the WebP above.</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<h2>Where an SVG helps</h2>
+		<div class="notes">
+			<div><h3>Cutting machines</h3><p>Cricut Design Space does not list WebP among the files it takes, but it does take SVG. The page <a href="/svg-for-cricut/">SVG for Cricut</a> starts with settings for vinyl.</p></div>
+			<div><h3>Laser and CNC</h3><p>These follow lines, not pixels. Download the DXF here, or start from <a href="/png-to-dxf/">PNG to DXF</a>, which takes WebP too.</p></div>
+			<div><h3>Print and large signs</h3><p>A vector has no pixels to enlarge, so the same file works for a business card and a banner.</p></div>
+			<div><h3>New colors</h3><p>Select a swatch under the settings to change a color everywhere at once, for example for a dark version of a logo.</p></div>
+		</div>
+		<p class="lead">For photos in WebP, an SVG is rarely an improvement: it turns them into flat patches of color and can be larger than the original.</p>
+	</section>
+</Landing>

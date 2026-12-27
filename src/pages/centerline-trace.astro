@@ -1,0 +1,54 @@
+---
+import Landing from '../layouts/Landing.astro';
+---
+
+<Landing
+	title="Centerline Trace Online: PNG to Single-Line SVG"
+	description="Trace handwriting, signatures and line art into single-line SVG or DXF for pen plotters, Cricut pens and laser engraving. Free, in your browser, no upload."
+	h1="Centerline trace online"
+	intro="Turn each pen stroke into one line down its middle. For signatures, handwriting and line art that a machine should draw once."
+	tool={{ preset: { mode: 'centerline' }, sample: '/examples/centerline.png', art: '/examples/word-hero.svg' }}
+	questions={[
+		['The result is empty or lines are missing. What can I do?', 'Raise the darkness level. Only pixels darker than it count as ink, so pencil and light pens need a higher value.'],
+		['The paper shows up as lines. How do I get rid of them?', 'Lower the darkness level until shadows and paper grain disappear, or scan the page again in even light.'],
+		['Why does a filled shape turn into odd branches?', 'A filled area has no single middle line, so you get something like its skeleton. For filled shapes, choose “One color”, which traces around them.'],
+		['Can I change the thickness of the line?', 'Yes, in any vector editor: change the stroke width. The SVG starts with about the thickness of your pen. A plotter or laser ignores it and follows the path.'],
+		['Is my signature sent anywhere?', 'No. It is traced on your device and is gone when you close the page.'],
+		['Can it make a single-line font?', 'It can trace letters you wrote, but it saves drawings, not font files that you can type with.'],
+	]}
+>
+	<section class="wrap">
+		<h2>Why normal tracing draws every line twice</h2>
+		<p class="lead">A pen stroke has a left edge and a right edge. Normal tracing follows both and gives you a thin filled shape. A machine then goes around it and leaves a hollow double line. Both pictures come from the same scan.</p>
+		<div class="compare">
+			<figure><img src="/examples/word-outline.svg" alt="The word “hello” traced around its edges, so each stroke is a double line" width="470" height="475" loading="lazy" decoding="async" /><figcaption>Normal tracing, shown as outlines</figcaption></figure>
+			<figure><img src="/examples/word-centerline.svg" alt="The word “hello” traced as single lines" width="470" height="475" loading="lazy" decoding="async" /><figcaption>Centerline</figcaption></figure>
+		</div>
+	</section>
+
+	<section class="tint">
+		<div class="wrap">
+			<h2>Scan it so it traces well</h2>
+			<div class="notes">
+				<div><h3>Use a dark pen</h3><p>A black or blue pen of even thickness on plain white paper works best. Brush lettering with thick and thin strokes loses that contrast, because a centerline has no thickness of its own.</p></div>
+				<div><h3>Leave some air</h3><p>Strokes that nearly touch run together. Write larger than you need: the SVG can be made smaller without loss.</p></div>
+				<div><h3>Light it evenly</h3><p>A scanner is best. With a phone, stand by a window, keep your shadow off the page and crop to the drawing.</p></div>
+				<div><h3>Check the crossings</h3><p>Zoom in where lines cross or meet. Small gaps and bends can appear there, and a vector editor can join them.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<h2>Draw it with your machine</h2>
+		<table>
+			<thead><tr><th scope="col">Machine</th><th scope="col">File</th><th scope="col">What to do</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Cricut with a pen</th><td>SVG</td><td>Uploaded lines are set to cut at first. Select the layer and change Operation to Pen. To write on a card you also cut, select both and use Attach.</td></tr>
+				<tr><th scope="row">Laser with LightBurn</th><td>SVG or DXF</td><td>Give the layer the Line mode. Fill needs closed shapes, and these lines are open.</td></tr>
+				<tr><th scope="row">Pen plotter</th><td>SVG</td><td>Open it in Inkscape or your plotter’s own program and set the size there. The lines are strokes without a fill.</td></tr>
+				<tr><th scope="row">CNC and CAD</th><td>DXF</td><td>The lines arrive as open polylines in millimeters. Engrave along them, with the tool centered on the line.</td></tr>
+			</tbody>
+		</table>
+		<p class="lead">Cutting the shape out instead of drawing it? Use <a href="/png-to-dxf/">PNG to DXF</a> or <a href="/svg-for-cricut/">SVG for Cricut</a>.</p>
+	</section>
+</Landing>

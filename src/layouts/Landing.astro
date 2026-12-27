@@ -1,0 +1,76 @@
+---
+import '../styles/converter.css';
+import '../styles/page.css';
+import type { ComponentProps } from 'astro/types';
+import Converter from '../components/Converter.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { messages } from '../i18n';
+import { converters } from '../site';
+import Layout from './Layout.astro';
+
+/** A converter page for one task, in English. Its text goes in the slot. */
+interface Props {
+	title: string;
+	description: string;
+	h1: string;
+	intro: string;
+	/** What the converter starts with. */
+	tool: Omit<ComponentProps<typeof Converter>, 'lang'>;
+	questions: [question: string, answer: string][];
+}
+const { title, description, h1, intro, tool, questions } = Astro.props;
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebApplication',
+	name: h1,
+	url: new URL(Astro.url.pathname, Astro.site),
+	description,
+	inLanguage: 'en',
+	applicationCategory: 'MultimediaApplication',
+	operatingSystem: 'Any',
+	browserRequirements: 'Requires JavaScript and WebAssembly',
+	isAccessibleForFree: true,
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<Layout {title} {description} {schema}>
+	<header class="mat">
+		<div class="wrap">
+			<Nav lang="en" links={[['/', 'PNG to SVG'], ['#questions', 'Questions'], ['#converters', 'All converters']]} />
+			<h1>{h1}</h1>
+			<p class="intro">{intro}</p>
+			<Converter lang="en" {...tool} />
+			<noscript><p class="intro">{messages('en').noScript}</p></noscript>
+		</div>
+	</header>
+
+	<main class="landing">
+		<slot />
+
+		<section class="wrap" id="questions">
+			<h2>Questions</h2>
+			<div class="faq">
+				{questions.map(([question, answer]) => (
+					<details>
+						<summary>{question}</summary>
+						<p>{answer}</p>
+					</details>
+				))}
+			</div>
+		</section>
+
+		<section class="tint" id="converters">
+			<div class="wrap">
+				<h2>Other converters</h2>
+				<ul class="others">
+					{converters.filter((c) => c.path !== Astro.url.pathname).map((c) => (
+						<li><a href={c.path}>{c.name}</a><p>{c.about}</p></li>
+					))}
+				</ul>
+			</div>
+		</section>
+	</main>
+	<Footer lang="en" />
+</Layout>

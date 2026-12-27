@@ -1,0 +1,57 @@
+---
+import { homePath, languages, messages } from '../i18n';
+import { converters, developer, developerUrl, redraw, source } from '../site';
+
+interface Props {
+	lang: string;
+}
+const { lang } = Astro.props;
+const t = messages(lang).footer;
+const [before, after] = t.made.split('{developer}');
+---
+
+<footer class="mat">
+	<div class="wrap">
+		<div>
+			<h2>{t.converters}</h2>
+			<ul>
+				{converters.map((c, i) => (
+					<li><a href={i === 0 ? homePath(lang) : c.path} hreflang={i === 0 ? undefined : 'en'}>{c.name}</a></li>
+				))}
+			</ul>
+		</div>
+		<div>
+			<h2>{t.languages}</h2>
+			<ul class="columns">
+				{languages.map((l) => <li><a href={homePath(l.code)} lang={l.tag ?? l.code} hreflang={l.code}>{l.name}</a></li>)}
+			</ul>
+		</div>
+		<div>
+			<h2>{t.about}</h2>
+			<p>{before}<a href={developerUrl}>{developer}</a>{after} {!redraw.url && t.note}</p>
+			<ul>
+				<li><a href="/privacy/#contact" hreflang="en">{t.contact}</a></li>
+				<li><a href="/privacy/" hreflang="en">{t.privacy}</a></li>
+				{source && <li><a href={source}>{t.source}</a></li>}
+				{redraw.url && <li><a href={redraw.url} hreflang="en">AI redraw</a></li>}
+				{redraw.url && <li><a href={new URL('terms/', redraw.url)} hreflang="en">AI redraw terms</a></li>}
+			</ul>
+		</div>
+	</div>
+</footer>
+
+<style>
+	footer { padding-block: 48px; }
+	.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1.4fr); gap: 32px clamp(24px, 5vw, 72px); }
+	h2 { font-size: 20px; letter-spacing: 0; }
+	ul { margin: 10px 0 0; padding: 0; list-style: none; }
+	.columns { columns: 3 120px; }
+	li { break-inside: avoid; }
+	li a { display: inline-block; padding-block: 5px; color: var(--mat-text); text-decoration-color: transparent; }
+	ul :global(a:hover) { text-decoration-color: currentColor; }
+	p { margin-top: 14px; color: var(--mat-text); }
+	@media (max-width: 760px) {
+		.wrap { grid-template-columns: minmax(0, 1fr); }
+		li a { padding-block: 8px; }
+	}
+</style>

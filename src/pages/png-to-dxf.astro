@@ -1,0 +1,64 @@
+---
+import Landing from '../layouts/Landing.astro';
+---
+
+<Landing
+	title="PNG to DXF Converter: Free, for Laser and CNC"
+	description="Convert PNG, JPG or WebP to DXF in your browser: outlines in millimeters, one layer per color, at the width you type. Free, no sign-up, files stay with you."
+	h1="PNG to DXF converter"
+	intro="Trace a picture into cutting outlines for a laser, a CNC router or CAD. Type the width in millimeters and download the DXF, free."
+	tool={{ save: 'dxf', preset: { background: 'around' }, sample: '/examples/ornament.png', art: '/examples/ornament-dxf.svg' }}
+	questions={[
+		['Is the DXF in millimeters or inches?', 'Millimeters, and the file says so in its header. For inches, multiply by 25.4: a sign 12 inches wide is 304.8 mm.'],
+		['Why does the DXF have no filled areas?', 'It holds outlines only, because that is what a laser or router follows. For fills and colors, download the SVG next to it.'],
+		['My drawing came out with two lines per stroke. Why?', 'A drawn line has two edges, and both are traced. Switch the type of image to “Centerline” to get one line down the middle of each stroke.'],
+		['Does it allow for kerf?', 'No. The outline follows the edge of the picture. Set the kerf or tool offset in LightBurn or your CAM program, where it can match your material and beam or bit.'],
+		['Can I turn a photo into a DXF?', 'Yes, but a photo gives hundreds of small overlapping outlines that are of little use for cutting. Choose “One color” first to reduce the photo to a single silhouette or stencil.'],
+		['Can I convert several files at once?', 'Yes, up to 10. “All as ZIP” holds the DXF and the SVG of each one.'],
+	]}
+>
+	<section class="wrap">
+		<div class="split">
+			<div>
+				<h2>What you get in the file</h2>
+				<p class="lead">The yellow lines are drawn from the real DXF of the black ornament: its edge and seven holes, each a closed outline that is ready to cut.</p>
+			</div>
+			<div class="compare">
+				<figure><img src="/examples/ornament.png" alt="Black PNG drawing of a round ornament with mountains and pine trees" width="800" height="800" loading="lazy" decoding="async" /><figcaption>PNG</figcaption></figure>
+				<figure><img class="on-mat" src="/examples/ornament-dxf.svg" alt="Outlines of the same ornament as they are in the DXF file" width="800" height="800" loading="lazy" decoding="async" /><figcaption>DXF outlines</figcaption></figure>
+			</div>
+		</div>
+		<div class="notes">
+			<div><h3>Closed outlines</h3><p>Every shape is a polyline. At normal sizes it stays within about 0.02 mm of the traced curve.</p></div>
+			<div><h3>Real size</h3><p>The width you type is the width of the whole picture, margins included. Leave the field empty and 96 pixels become one inch.</p></div>
+			<div><h3>Layers by color</h3><p>Each color has its own layer, named after it, such as COLOR_FF2E7E. Use them to cut one part and engrave another.</p></div>
+			<div><h3>A widely read version</h3><p>The format is DXF R2000 with simple polylines, without splines, blocks or text that programs may skip.</p></div>
+		</div>
+	</section>
+
+	<section class="tint">
+		<div class="wrap">
+			<h2>Get one clean cut line</h2>
+			<ol class="steps">
+				<li>For a black design, choose “One color”. All dark areas join into a single shape, so no edge is cut twice.</li>
+				<li>In a design with several colors, leave “Cut out hidden parts” off. With it on, neighboring colors each have their own copy of the edge they share.</li>
+				<li>Look for parts that touch nothing. In a cut sign, the inside of an “O” falls out unless a bridge holds it.</li>
+				<li>Tiny specks become tiny cuts. Lower the detail until they are gone.</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="wrap" id="programs">
+		<h2>Open the DXF at the right size</h2>
+		<table>
+			<thead><tr><th scope="col">Program</th><th scope="col">Where</th><th scope="col">Good to know</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">LightBurn</th><td>File, Import</td><td>In Settings, on the Import / Export tab, turn on “Auto-detect units if possible” or set the DXF units to millimeters. LightBurn opens SVG too.</td></tr>
+				<tr><th scope="row">Autodesk Fusion</th><td>Insert, Insert DXF</td><td>Select a plane and set the units to millimeters. “One Sketch per Layer” keeps the colors apart.</td></tr>
+				<tr><th scope="row">AutoCAD</th><td>Open</td><td>One drawing unit is one millimeter. When you insert the file into another drawing, AutoCAD uses this to scale it.</td></tr>
+				<tr><th scope="row">Silhouette Studio</th><td>Open</td><td>The free Basic Edition opens DXF but not SVG. It does not keep the size of a DXF, so set the width again after opening.</td></tr>
+				<tr><th scope="row">Cricut Design Space</th><td>Upload</td><td>DXF works on a computer only. For Cricut, <a href="/svg-for-cricut/">SVG is the better choice</a>.</td></tr>
+			</tbody>
+		</table>
+	</section>
+</Landing>

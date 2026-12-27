@@ -1,0 +1,55 @@
+---
+import Landing from '../layouts/Landing.astro';
+---
+
+<Landing
+	title="JPG to SVG Converter: Free, No Upload"
+	description="Convert JPG or JPEG to a clean SVG in your browser. It smooths out JPG noise and can remove the white background. Free, no sign-up, up to 10 files at once."
+	h1="JPG to SVG converter"
+	intro="Rebuild a logo or drawing from a JPG as clean vector shapes. The noise goes by itself, and the white box around it takes one setting."
+	tool={{ sample: '/examples/ice-cream.jpg', art: '/examples/ice-cream.svg' }}
+	questions={[
+		['Is JPEG the same as JPG?', 'Yes. Both names mean the same format, and both work here.'],
+		['Why are there extra colors along the edges?', 'They are JPG noise that was strong enough to look like a color of its own. Lower the number of colors to what you can count in the logo, or lower the detail.'],
+		['Can I get the original logo back from a small JPG?', 'Not exactly. Tracing follows the pixels that are there, so corners and thin lines that the JPG lost stay lost. Start from the largest copy you can find.'],
+		['Can I edit the text in the SVG?', 'No, letters become shapes. To change the wording, type it again in a similar font in your vector editor.'],
+		['Will an SVG make my photo sharper?', 'No. A photo turns into flat patches of color, like a poster. For a photo that should stay a photo, keep the JPG.'],
+		['Are my files uploaded?', 'No. The conversion runs in your browser, on your device.'],
+	]}
+>
+	<section class="wrap split">
+		<div>
+			<h2>What JPG does to a logo</h2>
+			<p class="lead">JPG is made for photos. It saves space by blurring color and leaving faint blocks and specks next to hard edges. You rarely notice until you enlarge it.</p>
+			<p class="lead">A tracer that takes every pixel seriously turns those specks into hundreds of tiny shapes. This one first gathers similar colors into even areas, then draws the edge between them once.</p>
+		</div>
+		<div class="compare">
+			<figure><img class="pixels" src="/examples/ice-cream-zoom.png" alt="Close-up of a JPG logo with blurry edges and specks of color" width="450" height="450" loading="lazy" decoding="async" /><figcaption>JPG, enlarged</figcaption></figure>
+			<figure><img src="/examples/ice-cream-zoom.svg" alt="The same close-up in the SVG, with smooth edges and even colors" width="450" height="450" loading="lazy" decoding="async" /><figcaption>SVG, the same spot</figcaption></figure>
+		</div>
+	</section>
+
+	<section class="tint">
+		<div class="wrap">
+			<h2>Remove the white background</h2>
+			<p class="lead">A JPG cannot be transparent, so a logo saved as JPG always sits in a box. Set Background to one of these:</p>
+			<div class="notes">
+				<div><h3>Remove around the image</h3><p>Clears the white that reaches the edge of the picture. White parts inside the logo, such as eyes or highlights, stay white.</p></div>
+				<div><h3>Remove its color everywhere</h3><p>Also clears white inside the artwork. Use it for lettering, where the holes in “O” and “A” should be see-through.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<h2>Settings that suit your JPG</h2>
+		<table>
+			<thead><tr><th scope="col">Your JPG</th><th scope="col">Type</th><th scope="col">Then try</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Logo or icon</th><td>Logo or drawing</td><td>Set Colors to the number you see in the logo. For squared lettering, set Edges to “Straight lines”.</td></tr>
+				<tr><th scope="row">Scan of a black drawing</th><td>One color</td><td>Move the darkness level until the paper is clean and the lines are whole.</td></tr>
+				<tr><th scope="row">Signature or handwriting</th><td>Centerline</td><td>One line per stroke. See <a href="/centerline-trace/">Centerline trace</a>.</td></tr>
+				<tr><th scope="row">Photo</th><td>Photo</td><td>Fewer colors give a bold poster look and a smaller file.</td></tr>
+			</tbody>
+		</table>
+	</section>
+</Landing>

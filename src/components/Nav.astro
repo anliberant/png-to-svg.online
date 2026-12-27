@@ -1,0 +1,68 @@
+---
+import { homePath, languages, messages } from '../i18n';
+
+interface Props {
+	lang: string;
+	/** Links to parts of the page. */
+	links: [href: string, name: string][];
+	/** The page exists in every language. */
+	translated?: boolean;
+}
+const { lang, links, translated } = Astro.props;
+const t = messages(lang).nav;
+const { name } = languages.find((l) => l.code === lang)!;
+---
+
+<nav>
+	<a class="brand" href={homePath(lang)}>png-to-svg.online</a>
+	<span class="links">
+		{links.map(([href, text]) => <a href={href}>{text}</a>)}
+	</span>
+	{translated && (
+		<details class="languages">
+			<summary aria-label={`${t.language}: ${name}`}>{name}</summary>
+			<ul>
+				{languages.map((l) => (
+					<li>
+						<a href={homePath(l.code)} lang={l.tag ?? l.code} hreflang={l.code} aria-current={l.code === lang ? 'page' : undefined}>{l.name}</a>
+					</li>
+				))}
+			</ul>
+		</details>
+	)}
+</nav>
+
+<style>
+	nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+	.brand { font-size: 20px; font-weight: 700; text-decoration: none; }
+	.links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; margin-inline-start: auto; }
+	.links a { text-decoration: none; }
+	.links a:hover { text-decoration: underline; }
+	.languages { position: relative; flex: none; }
+	.languages summary { padding: 9px 12px; border: 1.5px solid var(--mat-line); border-radius: 6px; line-height: 1.4; cursor: pointer; }
+	.languages ul {
+		position: absolute;
+		z-index: 2;
+		inset-inline-end: 0;
+		top: calc(100% + 6px);
+		columns: 2;
+		width: 330px;
+		max-width: calc(100vw - 2 * var(--gutter));
+		margin: 0;
+		padding: 8px;
+		border-radius: 6px;
+		background: var(--paper);
+		color: var(--ink);
+		list-style: none;
+		box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+	}
+	.languages li { break-inside: avoid; }
+	.languages li a { display: block; padding: 8px 10px; border-radius: 4px; text-decoration: none; }
+	.languages li a:hover, .languages [aria-current] { background: var(--tint); }
+	.languages [aria-current] { font-weight: 650; }
+	.languages li :focus-visible { outline-color: var(--focus); }
+
+	@media (max-width: 760px) {
+		.links { display: none; }
+	}
+</style>

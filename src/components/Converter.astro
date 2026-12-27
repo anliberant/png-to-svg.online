@@ -1,0 +1,151 @@
+---
+import HeroArt from './HeroArt.astro';
+import RedrawNote from './RedrawNote.astro';
+import { messages } from '../i18n';
+import { defaultSettings, type Settings } from '../lib/trace';
+import { redraw } from '../site';
+
+interface Props {
+	lang: string;
+	/** Settings the page starts with. The visitor can change all of them. */
+	preset?: Partial<Pick<Settings, 'mode' | 'colors' | 'background' | 'cutout'>>;
+	/** The format on the main button. */
+	save?: 'svg' | 'dxf';
+	sample?: string;
+	/** Picture in the upload area. */
+	art?: string;
+	/** Offer the AI redraw under the result. */
+	note?: boolean;
+}
+const { lang, preset = {}, save = 'svg', sample = '/examples/logo.png', art, note = true } = Astro.props;
+const { mode, colors, background, cutout } = { ...defaultSettings, ...preset };
+const t = messages(lang).tool;
+const modes = ['auto', 'flat', 'photo', 'mono', 'centerline'] as const;
+---
+
+<div id="converter" class="converter" data-state="empty">
+	<input type="file" accept="image/png,image/jpeg,image/webp,image/*" multiple hidden data-input />
+
+	<div class="drop">
+		<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+		<div class="drop-text">
+			<button type="button" class="primary" data-choose>{t.choose}</button>
+			<p>
+				<span class="mouse-only">{t.drop}{' '}</span>
+				{t.formats}
+			</p>
+			<button type="button" class="link" data-sample={sample}>{t.sample}</button>
+		</div>
+		{art ? <img class="art" src={art} alt="" width="320" height="320" /> : <HeroArt />}
+	</div>
+
+	<p class="notice" role="alert" data-notice hidden></p>
+
+	<div class="workspace" tabindex="-1" data-workspace>
+		<div class="stage">
+			<div class="files">
+				<ul data-list aria-label={t.list}></ul>
+				<button type="button" class="add" data-add>{t.add}</button>
+			</div>
+
+			<div class="view" dir="ltr" data-view>
+				<div class="frame" data-frame>
+					<img alt="SVG" data-result hidden />
+					<img alt={t.original} class="before" data-original />
+					<div class="divider" data-divider></div>
+				</div>
+			</div>
+
+			<div class="view-controls" dir="ltr">
+				<label>
+					<span>{t.original}</span>
+					<input type="range" min="0" max="100" value="50" autocomplete="off" aria-label={t.compare} data-split />
+					<span>SVG</span>
+				</label>
+				<div class="zoom">
+					<button type="button" aria-label={t.zoomOut} data-zoom-out disabled>−</button>
+					<output data-zoom-value>1×</output>
+					<button type="button" aria-label={t.zoomIn} data-zoom-in>+</button>
+				</div>
+			</div>
+			<p class="status" role="status" data-status></p>
+			{note && redraw.url && <RedrawNote {lang} />}
+		</div>
+
+		<form class="panel" data-settings autocomplete="off">
+			<div class="save">
+				{save === 'svg' && <button type="button" class="primary" data-svg data-needs-result>{t.saveSvg}</button>}
+				{save === 'dxf' && <button type="button" class="primary" data-dxf data-needs-result>{t.saveDxf}</button>}
+				<div class="save-row">
+					{save === 'svg' && <button type="button" data-dxf data-needs-result>{t.saveDxf}</button>}
+					<label class="width">
+						<input type="number" min="1" max="10000" step="any" inputmode="decimal" aria-label={t.widthLabel} data-dxf-width />
+						<span>{t.width}</span>
+					</label>
+					{save === 'dxf' && <button type="button" data-svg data-needs-result>{t.saveSvg}</button>}
+				</div>
+				<div class="save-row">
+					<button type="button" data-copy data-needs-result>{t.copy}</button>
+					<button type="button" data-all hidden>{t.zip}</button>
+				</div>
+			</div>
+
+			<fieldset class="modes">
+				<legend>{t.type}</legend>
+				{modes.map((value) => (
+					<label>
+						<input type="radio" name="mode" value={value} checked={value === mode} />
+						<span data-auto-name={value === 'auto' ? '' : undefined}>{t[value]}</span>
+					</label>
+				))}
+			</fieldset>
+
+			<label class="check">
+				<input type="checkbox" name="sharpen" />
+				<span>{t.sharpen}<small>{t.sharpenHint}</small></span>
+			</label>
+
+			<label class="slider">
+				<span>{t.detail} <output data-detail-value>{t.details[2]}</output></span>
+				<input type="range" name="detail" min="1" max="5" value="3" />
+			</label>
+			<label class="slider" data-colors-row>
+				<span>{t.colors} <output data-colors-value>{t.auto}</output></span>
+				<input type="range" name="colors" min="1" max="32" value={colors || 1} />
+			</label>
+			<label class="slider" data-threshold-row hidden>
+				<span>{t.threshold} <output data-threshold-value>50%</output></span>
+				<input type="range" name="threshold" min="5" max="250" value="128" />
+			</label>
+			<label class="select" data-background-row>
+				<span>{t.background}</span>
+				<select name="background">
+					<option value="keep" selected={background === 'keep'}>{t.keep}</option>
+					<option value="around" selected={background === 'around'}>{t.around}</option>
+					<option value="everywhere" selected={background === 'everywhere'}>{t.everywhere}</option>
+				</select>
+			</label>
+			<label class="select" data-corners-row>
+				<span>{t.edges}</span>
+				<select name="corners">
+					<option value="smooth">{t.smooth}</option>
+					<option value="straight">{t.straight}</option>
+					<option value="pixel">{t.pixel}</option>
+				</select>
+			</label>
+			<label class="check" data-cutout-row>
+				<input type="checkbox" name="cutout" checked={cutout} />
+				<span>{t.cutout}</span>
+			</label>
+			<div data-swatches-row hidden>
+				<p class="label">{t.swatches}</p>
+				<div class="swatches" data-swatches></div>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script is:inline type="application/json" id="messages" set:html={JSON.stringify(t)} />
+<script>
+	import '../scripts/converter';
+</script>

@@ -1,0 +1,89 @@
+---
+import '../styles/converter.css';
+import Footer from '../components/Footer.astro';
+import Layout from '../layouts/Layout.astro';
+import { contact, developer, developerUrl, host, redraw } from '../site';
+
+// This page must stay true to the code of the site and of the Android app.
+const app = 'SVG Converter';
+const updated = 'December 27, 2026';
+---
+
+<Layout
+	title="Privacy Policy: png-to-svg.online and SVG Converter"
+	description="What the PNG to SVG converter and the SVG Converter Android app do with your images and data: they are processed on your device and not sent to us."
+>
+	<header class="mat">
+		<div class="wrap">
+			<nav><a class="brand" href="/">png-to-svg.online</a></nav>
+			<h1>Privacy policy</h1>
+			<p class="intro">
+				Your images are processed on your own device. We do not receive them, on the website or in the app.{redraw.url && ' The paid AI redraw is a separate service with a policy of its own.'}
+			</p>
+		</div>
+	</header>
+
+	<main class="wrap">
+		<p>This policy covers the website png-to-svg.online and the Android app {app} (online.pngtosvg.converter). Both are made by <a href={developerUrl}>{developer}</a>. “We” on this page means {developer}. Last updated: {updated}.</p>
+
+		<h2>The website</h2>
+		<ul>
+			<li>Images you add to a converter are converted inside your browser. They are not uploaded, and they are gone when you close the page. “Sharpen with AI first” also runs on your device.</li>
+			<li>There are no accounts, ads or analytics, and we set no cookies.</li>
+			{redraw.url && <li>The site links to a paid AI redraw at {new URL(redraw.url).host}. If you open it from the converter, your picture is handed over inside your browser. It is uploaded only when you ask for a preview there. See the <a href={new URL('privacy/', redraw.url)}>privacy policy of the AI redraw</a>.</li>}
+			<li>The site is hosted by {host.name}, which processes your IP address to deliver the pages and protect them. See the <a href={host.privacy}>{host.name} privacy policy</a>.</li>
+		</ul>
+
+		<h2>The Android app</h2>
+		<h3>Files it opens</h3>
+		<p>The app can only read the files and folders that you choose, or that you open or share from another app. It uses their content, names, sizes and dates to show and convert them. This happens on your device. The app does not ask for permission to use the internet, so it cannot send your files to us or anyone else.</p>
+		<h3>What it keeps on your device</h3>
+		<ul>
+			<li>Your lists of recent files and added folders, with their names and locations.</li>
+			<li>Your settings, such as the export format, the sort order and the folder you save to.</li>
+			<li>Copies made when you share a file. The app deletes them the first time it starts after they are a day old.</li>
+		</ul>
+		<p>These stay in the app’s private storage, which other apps cannot read, and are left out of Android backups.</p>
+		<h3>Files it saves and shares</h3>
+		<p>Converted files go to your Pictures or Downloads folder, or to a folder you choose. Other apps with access to those folders can see them. If you share a file, it goes to the app you pick, and that app’s privacy policy applies.</p>
+		<h3>Google</h3>
+		<p>The app has no ads, analytics or purchases. Google Play and Android may collect information of their own, such as installs and crash reports, depending on your device settings. Google shows developers some of it as statistics and crash reports, which do not contain your files. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
+
+		<h2>Sharing your data</h2>
+		<p>
+			We do not sell or share personal data. We do not receive any from the website or the app, apart from the Google Play reports described above.{redraw.url && ' The AI redraw is covered by its own policy.'}
+		</p>
+
+		<h2>Keeping and deleting data</h2>
+		<p>To delete what the app keeps, clear its storage in Android settings or uninstall it. Files you saved to your own folders stay until you delete them. The website keeps nothing to delete.</p>
+		<p>If you write to us, we keep your message and address only as long as we need them to help you. Ask us to delete them at any time.</p>
+
+		<h2>Security</h2>
+		<p>The converters and the app do not send your files over the internet, so there is no copy of them on a server to protect. The website is delivered over an encrypted connection.</p>
+
+		<h2>Children</h2>
+		<p>The website and the app are for a general audience. We do not knowingly collect personal data from anyone, including children.</p>
+
+		<h2>Changes</h2>
+		<p>If this policy changes, the new version will be on this page with a new date.</p>
+
+		<h2 id="contact">Contact</h2>
+		<p>For questions about privacy, write to {developer} at <a href={`mailto:${contact}`}>{contact}</a>.</p>
+	</main>
+
+	<Footer lang="en" />
+</Layout>
+
+<style>
+	nav { display: flex; align-items: center; min-height: 44px; }
+	.brand { font-size: 20px; font-weight: 700; text-decoration: none; }
+	h1 { margin-top: clamp(14px, 3vw, 32px); font-size: clamp(38px, 7vw, 76px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+	.intro { max-width: 58ch; margin-top: 14px; font-size: clamp(17px, 2vw, 20px); line-height: 1.45; }
+	main { padding-block: clamp(32px, 5vw, 64px) clamp(48px, 8vw, 96px); }
+	main > * { max-width: 70ch; }
+	h2 { margin-top: 44px; font-size: 28px; }
+	h3 { margin-top: 24px; }
+	main p { margin-top: 10px; }
+	ul { margin-block: 10px 0; padding-inline-start: 22px; }
+	li + li { margin-top: 6px; }
+</style>

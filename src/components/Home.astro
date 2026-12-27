@@ -1,0 +1,149 @@
+---
+import '../styles/converter.css';
+import '../styles/page.css';
+import { statSync } from 'node:fs';
+import Converter from './Converter.astro';
+import Footer from './Footer.astro';
+import Nav from './Nav.astro';
+import RedrawOffer from './RedrawOffer.astro';
+import Layout from '../layouts/Layout.astro';
+import { fill, homePath, messages } from '../i18n';
+import { offerTexts } from '../redraw';
+import { redraw } from '../site';
+
+interface Props {
+	lang: string;
+}
+const { lang } = Astro.props;
+const t = messages(lang);
+const offer = redraw.url ? offerTexts(lang) : undefined;
+const links: [string, string][] = [['#modes', t.nav.modes], ['#dxf', t.nav.formats], ['#questions', t.nav.questions]];
+if (offer) links.push(['#ai-redraw', offer.name]);
+
+const app = {
+	'@type': 'WebApplication',
+	name: t.h1,
+	url: new URL(homePath(lang), Astro.site),
+	description: t.description,
+	inLanguage: lang,
+	applicationCategory: 'MultimediaApplication',
+	operatingSystem: 'Any',
+	browserRequirements: 'Requires JavaScript and WebAssembly',
+	isAccessibleForFree: true,
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+	featureList: ['PNG to SVG', 'JPG to SVG', 'WebP to SVG', 'PNG to DXF', 'Centerline tracing', 'Batch conversion'],
+};
+/** Tells search engines the name of the site. They read it on the root page only. */
+const site = { '@type': 'WebSite', name: 'png-to-svg.online', url: Astro.site };
+const schema = { '@context': 'https://schema.org', '@graph': lang === 'en' ? [site, app] : [app] };
+
+const kb = (file: string) => {
+	const size = statSync(`public/examples/${file}`).size / 1024;
+	return `${size.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1, numberingSystem: 'latn' })} KB`;
+};
+const examples = (['flat', 'photo', 'mono', 'centerline'] as const).map((mode) => {
+	const file = { flat: 'logo', photo: 'photo', mono: 'one-color', centerline: 'centerline' }[mode];
+	return {
+		file,
+		name: t.tool[mode],
+		text: t.modes[mode],
+		subject: t.modes.subjects[mode],
+		png: kb(`${file}.png`),
+		svg: kb(`${file}.svg`),
+	};
+});
+/** What to download for each program in `t.formats.rows`. */
+const downloads = ['SVG', 'DXF', 'SVG', 'SVG, DXF', 'SVG', 'DXF'];
+---
+
+<Layout title={t.title} description={t.description} {schema} {lang} translated>
+	<header class="mat">
+		<div class="wrap">
+			<Nav {lang} {links} translated />
+			<h1>{t.h1}</h1>
+			<p class="intro">{t.intro}</p>
+			<Converter {lang} />
+			<noscript><p class="intro">{t.noScript}</p></noscript>
+		</div>
+	</header>
+
+	<main>
+		<section class="wrap how">
+			<h2>{t.how.title}</h2>
+			<ol>
+				{t.how.steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
+			</ol>
+		</section>
+
+		{redraw.url && <RedrawOffer {lang} />}
+
+		<section class="tint" id="modes">
+			<div class="wrap">
+				<h2>{t.modes.title}</h2>
+				<p class="lead">{t.modes.lead}</p>
+				{examples.map((e) => (
+					<article class="example">
+						<div>
+							<h3>{e.name}</h3>
+							<p>{e.text}</p>
+						</div>
+						<figure>
+							<img src={`/examples/${e.file}.webp`} alt={fill(t.modes.before, e)} width="300" height="360" loading="lazy" decoding="async" />
+							<figcaption>PNG, {e.png}</figcaption>
+						</figure>
+						<figure>
+							<img src={`/examples/${e.file}.svg`} alt={fill(t.modes.after, e)} width="300" height="360" loading="lazy" decoding="async" />
+							<figcaption>SVG, {e.svg}</figcaption>
+						</figure>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="wrap" id="dxf">
+			<h2>{t.formats.title}</h2>
+			<p class="lead">{t.formats.lead}</p>
+			<table>
+				<thead><tr>{t.formats.head.map((name) => <th scope="col">{name}</th>)}</tr></thead>
+				<tbody>
+					{t.formats.rows.map(([program, note], i) => (
+						<tr><th scope="row">{program}</th><td>{downloads[i]}</td><td>{note}</td></tr>
+					))}
+				</tbody>
+			</table>
+			<p class="lead">{t.formats.cricut[0]} <a href="/svg-for-cricut/" hreflang="en">{t.formats.cricut[1]}</a></p>
+		</section>
+
+		<section class="tint">
+			<div class="wrap pair">
+				<h2>{t.fit.title}</h2>
+				{[t.fit.good, t.fit.other].map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
+			</div>
+		</section>
+
+		<section class="wrap" id="questions">
+			<h2>{t.questions.title}</h2>
+			<div class="faq">
+				{t.questions.items.map(([question, answer], i, { length }) => (
+					<details>
+						<summary>{question}</summary>
+						<p>{answer}{i === 0 && offer?.uploads}{i === length - 1 && offer?.free}</p>
+					</details>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<Footer {lang} />
+</Layout>
+
+<style>
+	.example { display: grid; grid-template-columns: minmax(0, 1fr) 270px 270px; align-items: center; gap: 24px; padding-block: 28px; border-top: 1px solid var(--line); }
+	.lead + .example { margin-top: 32px; }
+	.example p { max-width: 46ch; margin-top: 8px; }
+
+	@media (max-width: 760px) {
+		.example { grid-template-columns: 1fr 1fr; gap: 16px; }
+		.example > div { grid-column: 1 / -1; }
+	}
+</style>

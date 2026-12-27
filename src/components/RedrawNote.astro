@@ -1,0 +1,55 @@
+---
+/** Leads from the result to the paid AI redraw. It stands out more when the result looks rough. */
+import { offerTexts } from '../redraw';
+import { redraw } from '../site';
+
+interface Props {
+	lang: string;
+}
+const t = offerTexts(Astro.props.lang);
+---
+
+<aside class="redraw-note" data-redraw-note>
+	<p><strong>{t.ask}</strong> {t.cost} {t.english}</p>
+	<a href={redraw.url} hreflang="en" data-redraw-link>{t.button}</a>
+</aside>
+
+<script>
+	const note = document.querySelector<HTMLElement>('[data-redraw-note]')!;
+	/** Flat artwork stays well below this. Shadows, paper and noise in a photo go far above it. */
+	const MANY_PATHS = 250;
+	let file: File | undefined;
+	document.getElementById('converter')!.addEventListener('result', (event) => {
+		const { paths, mode, ...shown } = (event as CustomEvent<{ paths: number; mode?: string; file: File }>).detail;
+		file = shown.file;
+		note.toggleAttribute('data-rough', paths === 0 || paths > MANY_PATHS || mode === 'photo');
+	});
+
+	// The redraw opens in a tab of its own and asks this one for the picture, so that the
+	// visitor does not have to choose it again. It stays in the browser until they ask for a preview.
+	const link = note.querySelector<HTMLAnchorElement>('[data-redraw-link]')!;
+	let tab: Window | null = null;
+	link.onclick = (event) => {
+		if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+		tab = window.open(link.href, '_blank');
+		if (tab) event.preventDefault();
+	};
+	addEventListener('message', (event) => {
+		if (!tab || event.source !== tab || event.data !== 'redraw-ready' || !file) return;
+		tab.postMessage({ picture: file }, new URL(link.href).origin);
+	});
+</script>
+
+<style>
+	.redraw-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 16px; border: 2px solid transparent; border-radius: 6px; background: var(--tint); }
+	p { flex: 1 1 260px; }
+	a { flex: none; padding: 8px 16px; border: 1.5px solid var(--mat); border-radius: 6px; background: var(--paper); font-weight: 650; text-decoration: none; }
+	a:hover { background: var(--tint); }
+	[data-rough] { border-color: var(--blade); background: #fff6d9; }
+	/* On a wide screen the place under the picture is often below the window. */
+	@media (min-width: 901px) {
+		[data-rough] { order: -1; }
+	}
+	[data-rough] a { border-color: var(--blade); background: var(--blade); }
+	[data-rough] a:hover { background: var(--blade-dark); }
+</style>

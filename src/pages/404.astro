@@ -1,0 +1,19 @@
+---
+import '../styles/converter.css';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found" description="This page does not exist." noindex>
+	<main class="mat">
+		<div class="wrap">
+			<h1>This page doesn’t exist</h1>
+			<p><a href="/">Open the PNG to SVG converter</a></p>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	main { min-height: 100vh; }
+	h1 { margin-block: 48px 16px; font-size: clamp(34px, 6vw, 60px); }
+	p { font-size: 20px; }
+</style>
