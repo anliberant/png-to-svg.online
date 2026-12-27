@@ -33,7 +33,7 @@ when you close the page. This includes the AI sharpening.
 
 The whole converter: SVG, DXF, every mode, sharpening and batches.
 
-For photos of a logo that tracing cannot save, the site also links to a separate, **paid AI redraw**.
+For photos and rough pictures that tracing cannot save, the site also links to a separate, **paid AI redraw**.
 It runs on a server, so there a picture is uploaded, but only when you ask for a preview.
 That service is not part of this repository.
 

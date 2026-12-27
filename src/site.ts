@@ -1,13 +1,13 @@
 /** Who makes the site. Google Play needs the name and the contact on the privacy page. */
 export const developer = 'Anton Liberant';
 export const developerUrl = 'https://github.com/anliberant';
-export const contact = 'anliberant@gmail.com';
+export const contact = 'support@png-to-svg.online';
 
 /**
  * Where the code of this site can be downloaded, for a link in the footer. The license asks
  * for one when a changed copy runs as a website.
  */
-export const source = '';
+export const source = 'https://github.com/anliberant/png-to-svg.online';
 
 /** The company that serves the site, for the privacy page. */
 export const host = {
